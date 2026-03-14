@@ -2,7 +2,7 @@
 
 A fully client-side, zero-backend portfolio and resume builder powered by GitHub's public API and the Anthropic Claude API.
 
-**Live demo:** _your GitHub Pages URL here_
+**Live demo:** https://kushagra486.github.io/resumeai/
 
 ---
 
