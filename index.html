@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeAI — Build Your Portfolio & Resume</title>
+  <meta name="description" content="AI-powered resume and portfolio builder. Fetch from GitHub, pick a template, get ATS scored." />
+  <meta property="og:title" content="ResumeAI — AI Portfolio & Resume Builder" />
+  <meta property="og:description" content="Build a stunning portfolio and ATS-ready resume in minutes using your GitHub profile." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="logo">Resume<span>AI</span></div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="info">Info</button>
+        <button class="nav-tab" data-tab="exp">Experience</button>
+        <button class="nav-tab" data-tab="skills">Skills</button>
+        <button class="nav-tab" data-tab="template">Template</button>
+        <button class="nav-tab" data-tab="preview">Preview</button>
+        <button class="nav-tab" data-tab="ats">ATS Score</button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+    </header>
+
+    <!-- ── TAB: INFO ── -->
+    <section class="tab-section active" id="tab-info">
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(96,165,250,.12)">🐙</div>
+          <div>
+            <div class="panel-title">GitHub Import</div>
+            <div class="panel-sub">Auto-fill from your profile</div>
+          </div>
+        </div>
+        <div class="gh-row">
+          <input id="ghUser" placeholder="GitHub username (e.g. torvalds)" autocomplete="off" />
+          <button class="btn btn-p" id="fetchBtn" onclick="fetchGH()">Fetch</button>
+        </div>
+        <div id="ghStatus"></div>
+        <div id="repoArea"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(124,109,250,.12)">👤</div>
+          <div><div class="panel-title">Personal Details</div><div class="panel-sub">Core contact info</div></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Full Name</label><input id="iName" placeholder="Kushagra Sharma" /></div>
+          <div class="field"><label>Job Title / Role</label><input id="iTitle" placeholder="Full Stack Developer" /></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label>Email</label><input id="iEmail" type="email" placeholder="you@email.com" /></div>
+          <div class="field"><label>Phone</label><input id="iPhone" placeholder="+91 98765 43210" /></div>
+          <div class="field"><label>Location</label><input id="iLoc" placeholder="Lucknow, India" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>LinkedIn</label><input id="iLI" placeholder="linkedin.com/in/username" /></div>
+          <div class="field"><label>Portfolio / Website</label><input id="iWeb" placeholder="yourname.dev" /></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Degree / Field of Study</label>
+            <select id="iDegree" onchange="onDegreeChange()">
+              <option value="">-- Select your field --</option>
+              <option value="cse">Computer Science &amp; Engineering</option>
+              <option value="it">Information Technology</option>
+              <option value="ece">Electronics &amp; Communication</option>
+              <option value="mech">Mechanical Engineering</option>
+              <option value="media">Media Production / Mass Communication</option>
+              <option value="bca">BCA / MCA</option>
+              <option value="mba">MBA / Business</option>
+              <option value="design">Design / UI-UX</option>
+              <option value="data">Data Science / AI-ML</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field"><label>University / College</label><input id="iUni" placeholder="XYZ University (2021–2025)" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Professional Summary</label><textarea id="iSummary" placeholder="Brief 2-3 sentence professional summary..."></textarea></div>
+          <div class="field"><label>Certifications</label><textarea id="iCerts" placeholder="AWS Cloud Practitioner (2024)&#10;Google ML Crash Course"></textarea></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Achievements / Hackathons</label><textarea id="iAchieve" placeholder="1st Place HackIndia 2024&#10;500+ GitHub stars on AI-Mantram"></textarea></div>
+          <div class="field"><label>Languages Spoken</label><input id="iLangs" placeholder="English, Hindi" /></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── TAB: EXPERIENCE ── -->
+    <section class="tab-section" id="tab-exp">
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(251,191,36,.12)">💼</div>
+          <div><div class="panel-title">Work Experience</div><div class="panel-sub">Jobs, internships, freelance</div></div>
+          <button class="btn btn-p btn-sm ml-auto" onclick="addExp()">+ Add</button>
+        </div>
+        <div id="expList"><p class="empty-msg">No experience added yet. Click "+ Add" to start.</p></div>
+        <p class="hint-text">Tip: Start bullets with action verbs — Built, Led, Reduced, Designed, Deployed...</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(74,222,128,.12)">📁</div>
+          <div><div class="panel-title">Projects</div><div class="panel-sub">GitHub repos + manual entries</div></div>
+          <button class="btn btn-p btn-sm ml-auto" onclick="addProj()">+ Add</button>
+        </div>
+        <div id="projList"><p class="empty-msg">No projects added. Import from GitHub or click "+ Add".</p></div>
+      </div>
+
+    </section>
+
+    <!-- ── TAB: SKILLS ── -->
+    <section class="tab-section" id="tab-skills">
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(74,222,128,.12)">⚡</div>
+          <div><div class="panel-title">Skills &amp; Technologies</div><div class="panel-sub">Auto-suggested from your degree &amp; projects</div></div>
+        </div>
+        <div class="tags-wrap" id="skillTags"></div>
+        <div class="tag-input-row">
+          <input id="skillIn" placeholder="Type a skill and press Enter..." onkeydown="if(event.key==='Enter')addSkillFromInput()" />
+          <button class="btn btn-o btn-sm" onclick="addSkillFromInput()">Add</button>
+        </div>
+        <p class="hint-text" style="margin:.5rem 0 .3rem">Suggested for your field:</p>
+        <div class="skill-suggest" id="sugWrap"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(250,109,138,.12)">🗂</div>
+          <div><div class="panel-title">Skill Categories</div><div class="panel-sub">Grouped for ATS parsing</div></div>
+        </div>
+        <div id="catSkills"><p class="empty-msg">Add skills above to see categories.</p></div>
+      </div>
+
+    </section>
+
+    <!-- ── TAB: TEMPLATE ── -->
+    <section class="tab-section" id="tab-template">
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(124,109,250,.12)">🎨</div>
+          <div><div class="panel-title">Resume Templates</div><div class="panel-sub">5 ATS-friendly designs</div></div>
+        </div>
+        <div class="tmpl-grid" id="tmplGrid"></div>
+        <p class="hint-text">All templates are ATS-compatible. Visual styling only changes in the download.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(74,222,128,.12)">⚙</div>
+          <div><div class="panel-title">Customization</div><div class="panel-sub">Accent color &amp; font</div></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Accent Color</label>
+            <select id="accentColor">
+              <option value="#1a56db">Professional Blue</option>
+              <option value="#0f766e">Teal</option>
+              <option value="#7c3aed">Purple</option>
+              <option value="#b91c1c">Deep Red</option>
+              <option value="#111827">Minimal Black</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Font Style</label>
+            <select id="fontStyle">
+              <option value="sans">Clean Sans</option>
+              <option value="serif">Elegant Serif</option>
+              <option value="modern">Modern Grotesque</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── TAB: PREVIEW ── -->
+    <section class="tab-section" id="tab-preview">
+      <div class="preview-wrap">
+        <div class="preview-inner" id="previewInner">
+          <div class="preview-placeholder">Click "Build Preview" to render your resume</div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button class="btn btn-o" onclick="buildPreview()">Build Preview</button>
+        <button class="btn btn-p" onclick="generateAI()">✦ Enhance with AI</button>
+        <button class="btn btn-g" onclick="downloadResume()">⬇ Download HTML</button>
+        <button class="btn btn-o" onclick="switchTab('ats')">Check ATS Score</button>
+      </div>
+      <div id="aiOutWrap" style="display:none">
+        <p class="hint-text" style="margin:.8rem 0 .3rem">AI-enhanced content:</p>
+        <div class="ai-out" id="aiOut"></div>
+      </div>
+    </section>
+
+    <!-- ── TAB: ATS ── -->
+    <section class="tab-section" id="tab-ats">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(74,222,128,.12)">🤖</div>
+          <div><div class="panel-title">ATS Score &amp; Analysis</div><div class="panel-sub">Applicant Tracking System compatibility</div></div>
+          <button class="btn btn-p btn-sm ml-auto" onclick="runATS()">Run Check</button>
+        </div>
+        <div id="atsResult"><p class="empty-msg">Click "Run Check" to analyse your resume.</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon" style="background:rgba(250,109,138,.12)">🎯</div>
+          <div><div class="panel-title">Job Description Matcher</div><div class="panel-sub">Paste a JD to get keyword match score</div></div>
+        </div>
+        <div class="field">
+          <label>Paste Job Description</label>
+          <textarea id="jdText" style="min-height:100px" placeholder="Paste the full job description here..."></textarea>
+        </div>
+        <button class="btn btn-p btn-sm" style="margin-top:.5rem" onclick="matchJD()">Match Keywords</button>
+        <div id="jdResult"></div>
+      </div>
+    </section>
+
+  </div><!-- /app -->
+
+  <script src="js/data.js"></script>
+  <script src="js/github.js"></script>
+  <script src="js/builder.js"></script>
+  <script src="js/ats.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
